@@ -1,0 +1,26 @@
+--Start Redis and Django Server---------------------
+# Start Redis
+redis-server
+
+# Start Django
+python manage.py runserver
+
+--WebSocket------------------------------
+
+Install globally:
+npm install -g wscat
+
+-Connect to WebSocket as User 1
+Use your note ID and JWT access token.
+wscat -c "ws://127.0.0.1:8000/ws/notes/<note_id>/?token=<access_token>"
+
+-Open Another Terminal — Connect as User 2
+Use another JWT token (different user).
+wscat -c "ws://127.0.0.1:8000/ws/notes/<same_note_id>/?token=<user2_access_token>"
+
+Now both users are connected to the same note.
+
+--Test Real-Time Events
+Start typing
+{ "type": "typing_start" }
+
